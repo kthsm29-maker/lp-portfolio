@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="展示会ブースのデザインアイデアを10選で解説。来場者を引き寄せるディスプレイ設計のポイント、業種別・予算別の装飾プランまで、出展担当者が知っておくべき実践ノウハウを紹介します。">
+  <title>展示会ブースのデザインアイデア10選｜来場者を引き寄せるディスプレイ設計のポイント</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+      font-size: 16px;
+      line-height: 1.85;
+      color: #333;
+      background: #f9f9f9;
+    }
+
+    /* ヘッダー */
+    .site-header {
+      background: #1a1a2e;
+      padding: 14px 24px;
+    }
+    .site-header a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    .site-header a:hover { opacity: 1; }
+
+    /* メインレイアウト */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* アイキャッチ */
+    .eyecatch {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 60px 20px 50px;
+      text-align: center;
+      color: #fff;
+    }
+    .eyecatch .category {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 2px;
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+    }
+    .eyecatch h1 {
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 700;
+      line-height: 1.5;
+      max-width: 740px;
+      margin: 0 auto 20px;
+    }
+    .eyecatch .meta {
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    /* 記事本文 */
+    .article-body {
+      background: #fff;
+      padding: 48px 40px 60px;
+      margin: 32px auto;
+      max-width: 820px;
+      border-radius: 4px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    @media (max-width: 600px) {
+      .article-body { padding: 32px 20px 40px; }
+    }
+
+    /* 目次 */
+    .toc {
+      background: #f4f6fa;
+      border-left: 4px solid #0f3460;
+      padding: 24px 28px;
+      margin-bottom: 40px;
+      border-radius: 0 4px 4px 0;
+    }
+    .toc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f3460;
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
+    .toc ol {
+      padding-left: 20px;
+    }
+    .toc li {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .toc a {
+      color: #0f3460;
+      text-decoration: none;
+    }
+    .toc a:hover { text-decoration: underline; }
+
+    /* 見出し */
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+      border-bottom: 2px solid #e94560;
+      padding-bottom: 10px;
+      margin: 48px 0 20px;
+    }
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f3460;
+      border-left: 4px solid #0f3460;
+      padding-left: 12px;
+      margin: 32px 0 14px;
+    }
+
+    /* 本文 */
+    p {
+      margin-bottom: 18px;
+      color: #444;
+    }
+
+    /* リード文 */
+    .lead {
+      font-size: 17px;
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 28px;
+    }
+
+    /* リスト */
+    ul, ol {
+      padding-left: 24px;
+      margin-bottom: 18px;
+    }
+    li {
+      margin-bottom: 8px;
+      color: #444;
+    }
+
+    /* ポイントボックス */
+    .point-box {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+    .point-box .box-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #3730a3;
+      margin-bottom: 10px;
+    }
+    .point-box ul {
+      margin-bottom: 0;
+    }
+
+    /* アイデアカード */
+    .idea-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .idea-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .idea-card .idea-num {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+    .idea-card h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 8px;
+    }
+    .idea-card p {
+      font-size: 14px;
+      margin-bottom: 0;
+    }
+
+    /* 予算テーブル */
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 15px;
+    }
+    .budget-table th {
+      background: #1a1a2e;
+      color: #fff;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+    }
+    .budget-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .budget-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* まとめボックス */
+    .summary-box {
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      color: #fff;
+      border-radius: 8px;
+      padding: 32px;
+      margin-top: 48px;
+    }
+    .summary-box h2 {
+      color: #fff;
+      border-bottom-color: #e94560;
+      font-size: 20px;
+    }
+    .summary-box p {
+      color: rgba(255,255,255,0.85);
+    }
+    .summary-box ul li {
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* フッター */
+    .site-footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-size: 13px;
+      color: #999;
+    }
+    .site-footer a {
+      color: #0f3460;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html">← ポートフォリオに戻る</a>
+  </header>
+
+  <div class="eyecatch">
+    <div class="container">
+      <span class="category">展示会・イベント設営</span>
+      <h1>展示会ブースのデザインアイデア10選<br>来場者を引き寄せるディスプレイ設計のポイント</h1>
+      <p class="meta">公開日：2026年4月21日｜文字数：約3,000文字</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <article class="article-body">
+
+      <!-- 目次 -->
+      <nav class="toc">
+        <p class="toc-title">📋 目次</p>
+        <ol>
+          <li><a href="#intro">来場者が足を止めるブースとは？</a></li>
+          <li><a href="#basics">ブースデザイン3つの基本原則</a></li>
+          <li><a href="#ideas">来場者を引き寄せるアイデア10選</a></li>
+          <li><a href="#industry">業種別おすすめのディスプレイ設計</a></li>
+          <li><a href="#budget">予算別ブース装飾プランの目安</a></li>
+          <li><a href="#summary">まとめ</a></li>
+        </ol>
+      </nav>
+
+      <!-- 導入 -->
+      <section id="intro">
+        <p class="lead">
+          展示会に出展したものの、「隣のブースには行列ができているのに、自社には人が集まらない」という経験はないでしょうか。展示会の成果を左右する最大の要因のひとつが、ブースのデザインとディスプレイ設計です。
+        </p>
+        <p>
+          商品やサービスの品質に自信があっても、ブースの見た目が伝わらなければ来場者は立ち止まりません。逆に言えば、デザインと設営を工夫するだけで、同じ展示会でも集客数や商談件数を大きく変えることができます。
+        </p>
+        <p>
+          本記事では、来場者を引き寄せる展示会ブースのデザインアイデアを10選でご紹介します。基本原則から業種別・予算別の実践プランまで、出展担当者がすぐに活用できるノウハウを体系的に解説します。
+        </p>
+      </section>
+
+      <!-- 基本原則 -->
+      <section id="basics">
+        <h2>ブースデザイン3つの基本原則</h2>
+        <p>
+          具体的なアイデアを見ていく前に、効果的なブースデザインが共通して持つ3つの基本原則を押さえておきましょう。この原則を理解しておくことで、アイデアをより効果的に活用できます。
+        </p>
+
+        <h3>① 3秒で伝わる「視認性」</h3>
+        <p>
+          展示会の会場では、来場者は数十から数百のブースの前を歩き続けます。自社ブースに気づいてもらうには、遠くから見ても「何をしている会社か」「どんな価値があるか」が3秒以内に伝わることが必須条件です。メインビジュアルには文字を詰め込まず、一言で訴求内容を表現することが重要です。
+        </p>
+
+        <h3>② 迷わない「導線設計」</h3>
+        <p>
+          ブース内に入ってもらえたら、次は来場者を自然に目的のゾーン（商品展示・デモエリア・商談スペース）へと誘導する流れを作る必要があります。人は無意識に広い空間から入り、奥へ進む傾向があります。入口を広く取り、商品展示から商談スペースへと奥に進むほど会話が深まる動線を意識しましょう。
+        </p>
+
+        <h3>③ 記憶に残る「統一感」</h3>
+        <p>
+          展示会終了後、来場者がブースを思い出せなければ商談につながりません。カラー・フォント・ロゴ・スタッフのユニフォームまで、ブランドカラーと世界観を一貫させることで、記憶への定着率が高まります。
+        </p>
+
+        <div class="point-box">
+          <p class="box-title">✅ ブースデザインの基本原則まとめ</p>
+          <ul>
+            <li>3秒で伝わる視認性（大きなビジュアルと簡潔なコピー）</li>
+            <li>来場者が迷わない導線設計（入口広め→奥に商談スペース）</li>
+            <li>記憶に残るブランドの統一感（色・フォント・ユニフォーム）</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- アイデア10選 -->
+      <section id="ideas">
+        <h2>来場者を引き寄せるアイデア10選</h2>
+        <p>基本原則を踏まえた上で、実際のブース設計に取り入れやすいアイデアを10個紹介します。</p>
+
+        <div class="idea-grid">
+          <div class="idea-card">
+            <span class="idea-num">01</span>
+            <h4>高さを活かした縦型ディスプレイ</h4>
+            <p>バックウォールや垂直バナーを活用し、2〜3mの高さまでブランドビジュアルを展開。遠くからの視認性が飛躍的に上がり、通路の向こうからでも存在に気づいてもらえます。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">02</span>
+            <h4>LED・照明演出でブースを輝かせる</h4>
+            <p>展示会場は全体的に照明が均一なため、スポットライトや間接照明でブースに光のメリハリをつけると際立ちます。商品のショーケース照明は特に効果的です。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">03</span>
+            <h4>体験型デモエリアの設置</h4>
+            <p>来場者が実際に触れる・試せるエリアを設けると滞在時間が延びます。滞在時間が長いほど商談に発展する確率が高まり、周囲への「人が集まっている」シグナルにもなります。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">04</span>
+            <h4>デジタルサイネージで動きを出す</h4>
+            <p>静止したパネルより、動画やアニメーションのデジタルサイネージは視線を引きつけやすい。導入事例の紹介動画や製品デモ映像をループ再生するだけで集客力が変わります。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">05</span>
+            <h4>テーマカラーの徹底</h4>
+            <p>ブランドカラーをブース全体に統一することで、遠目にも「あの色のブース」として認識されます。床材・テーブルクロス・のぼりまで同一カラーで統一するのが理想です。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">06</span>
+            <h4>オープンな間口設計</h4>
+            <p>ブースの入口を広く開放的にすることで、来場者の心理的ハードルを下げます。カウンターやテーブルで入口をふさぐのはNG。まず入りやすい空間を作ることが集客の第一歩です。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">07</span>
+            <h4>一言コピーのメインキャッチ</h4>
+            <p>「〇〇に悩むあなたへ」「△△を、もっとシンプルに」など、ターゲットの課題に刺さる一言コピーをメインに掲げます。説明的な文章より、感情に触れるコピーが足を止めさせます。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">08</span>
+            <h4>実物・モックアップの展示</h4>
+            <p>カタログやパネルだけより、実物の製品・サービスのモックアップがあると来場者の理解度と関心度が格段に上がります。「触れる・見える」体験は会話のきっかけにもなります。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">09</span>
+            <h4>SNS映えスポットの設置</h4>
+            <p>フォトスポットやインスタ映えするオブジェを設置すると、来場者が自ら写真を撮りSNSで拡散してくれます。展示会当日だけでなく、会期後もオンラインで認知が広がります。</p>
+          </div>
+          <div class="idea-card">
+            <span class="idea-num">10</span>
+            <h4>スタッフの配置とユニフォーム</h4>
+            <p>ブースデザインだけでなく、スタッフの立ち位置と服装も集客に直結します。ブランドカラーのユニフォームと、積極的なアイコンタクトによる声がけが、ブースへの誘導率を高めます。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 業種別 -->
+      <section id="industry">
+        <h2>業種別おすすめのディスプレイ設計</h2>
+        <p>
+          展示会の出展業種によって、効果的なブースデザインのアプローチは異なります。ここでは代表的な3業種別に、特に重視すべきポイントを解説します。
+        </p>
+
+        <h3>BtoB製造業・機械メーカー</h3>
+        <p>
+          製品の大きさや複雑さから現物展示が難しい場合も多いですが、だからこそ映像やモデルの活用が差別化につながります。実際の稼働映像をデジタルサイネージで流しながら、縮尺モデルや断面サンプルを手に取って確認できる配置が有効です。スタッフは製品に詳しいエンジニアを前面に出し、技術的な質問にその場で答えられる体制を整えましょう。
+        </p>
+
+        <h3>IT・SaaSサービス</h3>
+        <p>
+          無形のサービスは「伝わりにくさ」が最大の課題です。「導入前・導入後」の比較パネルや、実際の画面操作を見せるライブデモが来場者の理解を促進します。ブースには大型モニターを複数設置し、具体的な数値（「工数を月30時間削減」など）をビジュアルで打ち出すと訴求力が高まります。
+        </p>
+
+        <h3>消費財・小売ブランド</h3>
+        <p>
+          店舗のショーウィンドウを意識した「世界観の演出」が来場者の共感を生みます。商品を単品で並べるのではなく、使用シーンやライフスタイルを想起させるディスプレイに仕上げることで、商品の価値がより伝わりやすくなります。試食・試用のサンプル提供も滞在時間の延長と好印象の形成に効果的です。
+        </p>
+      </section>
+
+      <!-- 予算別 -->
+      <section id="budget">
+        <h2>予算別ブース装飾プランの目安</h2>
+        <p>
+          展示会への出展費用は、小間料（スペース代）に加え、装飾・設営費用が大きなウェイトを占めます。以下の表を参考に、予算に合った装飾プランを検討してください。
+        </p>
+
+        <table class="budget-table">
+          <thead>
+            <tr>
+              <th>予算帯</th>
+              <th>主な施策</th>
+              <th>ポイント</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>〜50万円</strong><br>（小規模・スタートアップ）</td>
+              <td>バックウォールパネル、卓上ディスプレイ、のぼり旗、統一カラーのテーブルクロス</td>
+              <td>レンタル備品を活用し、手作り感を出さずにブランドの統一感で勝負</td>
+            </tr>
+            <tr>
+              <td><strong>50〜150万円</strong><br>（中規模・成長期）</td>
+              <td>システムパネル・木工造作の組み合わせ、デジタルサイネージ、照明演出</td>
+              <td>一部に造作を入れることで「本気度」が伝わりクライアントの信頼感UP</td>
+            </tr>
+            <tr>
+              <td><strong>150万円〜</strong><br>（大規模・ブランディング重視）</td>
+              <td>フルオーダー木工造作、大型LEDビジョン、体験型インスタレーション、商談個室</td>
+              <td>世界観の完全再現と商談環境の確保で、質の高いリード獲得を目指す</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          予算が限られている場合でも、テーマカラーの徹底と一言コピーの工夫だけで印象は大きく変わります。費用対効果を高めるには、「何を最優先で伝えるか」を明確にした上で、限られた予算を視認性の高い要素に集中投資するのがコツです。
+        </p>
+      </section>
+
+      <!-- まとめ -->
+      <section id="summary" class="summary-box">
+        <h2>まとめ</h2>
+        <p>
+          展示会ブースのデザインは、来場者が足を止めるかどうかを決める最初のハードルです。本記事のポイントを振り返ります。
+        </p>
+        <ul>
+          <li>3秒で伝わる視認性・迷わない導線・統一感の3原則を土台に設計する</li>
+          <li>縦型ディスプレイ・照明・体験型デモなど、来場者の五感に訴えるアイデアを組み合わせる</li>
+          <li>業種に合ったアプローチ（BtoBは技術訴求、ITは数値の可視化、消費財は世界観演出）を選ぶ</li>
+          <li>予算に応じて視認性への集中投資を優先し、費用対効果を最大化する</li>
+        </ul>
+        <p style="margin-top:16px;">
+          展示会の成果は、製品力だけでなくブースの「見せ方」で大きく変わります。次回の出展に向けて、ぜひ本記事のアイデアを参考にしてみてください。
+        </p>
+      </section>
+
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <p><a href="index.html">← ポートフォリオトップへ戻る</a></p>
+    <p style="margin-top:8px;">© 2026 Miyauchi Daichi Portfolio</p>
+  </footer>
+
+</body>
+</html>
