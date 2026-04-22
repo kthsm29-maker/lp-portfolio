@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkedIn × コンテンツマーケティング戦略提案書</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      background: #f0f4f8;
+      color: #1a1a2e;
+    }
+
+    /* 印刷・PDF用 */
+    @media print {
+      body { background: white; }
+      .slide { box-shadow: none; page-break-after: always; margin: 0; border-radius: 0; }
+      .slide:last-child { page-break-after: avoid; }
+    }
+
+    .slide {
+      width: 100%;
+      max-width: 960px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      overflow: hidden;
+      min-height: 540px;
+      position: relative;
+    }
+
+    /* ====== スライド1：表紙 ====== */
+    .slide-cover {
+      background: linear-gradient(135deg, #0077b5 0%, #004d80 60%, #00c2cb 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 60px;
+      color: white;
+      min-height: 540px;
+    }
+    .slide-cover .logo-area {
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 24px;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 20px;
+      border-radius: 20px;
+    }
+    .slide-cover h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .slide-cover .subtitle {
+      font-size: 16px;
+      opacity: 0.85;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+    .slide-cover .meta {
+      font-size: 13px;
+      opacity: 0.7;
+      letter-spacing: 1px;
+    }
+
+    /* ====== 共通ヘッダー ====== */
+    .slide-header {
+      background: #0077b5;
+      color: white;
+      padding: 28px 48px;
+    }
+    .slide-header .slide-num {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+    .slide-header h2 {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .slide-body {
+      padding: 40px 48px;
+    }
+
+    /* ====== スライド2：現状と課題 ====== */
+    .problem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 8px;
+    }
+    .problem-card {
+      background: #fff8f0;
+      border-left: 4px solid #f5a623;
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .problem-card h3 {
+      font-size: 14px;
+      color: #f5a623;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .problem-card p {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.7;
+    }
+    .insight-box {
+      margin-top: 24px;
+      background: #e8f4fd;
+      border-left: 4px solid #0077b5;
+      border-radius: 8px;
+      padding: 16px 24px;
+      font-size: 14px;
+      color: #1a5276;
+      line-height: 1.7;
+    }
+    .insight-box strong { font-weight: 700; }
+
+    /* ====== スライド3：LinkedIn戦略 ====== */
+    .strategy-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .strategy-icon {
+      width: 48px;
+      height: 48px;
+      background: #0077b5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .strategy-text h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+    .strategy-text p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.7;
+    }
+    .tag {
+      display: inline-block;
+      background: #e8f4fd;
+      color: #0077b5;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 12px;
+      margin: 3px 3px 3px 0;
+    }
+
+    /* ====== スライド4：コンテンツ設計 ====== */
+    .content-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .content-table th {
+      background: #0077b5;
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+    }
+    .content-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+      line-height: 1.6;
+    }
+    .content-table tr:nth-child(even) td { background: #f7fafc; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-orange { background: #ffedd5; color: #9a3412; }
+
+    /* ====== スライド5：KPI ====== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 10px;
+      background: #f7fafc;
+      border: 2px solid #e2e8f0;
+    }
+    .kpi-card .kpi-label {
+      font-size: 12px;
+      color: #718096;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .kpi-card .kpi-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0077b5;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .kpi-card .kpi-unit {
+      font-size: 12px;
+      color: #718096;
+    }
+    .kpi-note {
+      font-size: 12px;
+      color: #718096;
+      text-align: center;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 16px;
+    }
+
+    /* ====== スライド6：スケジュール ====== */
+    .schedule-timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .schedule-timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: #0077b5;
+    }
+    .schedule-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .schedule-item::before {
+      content: '';
+      position: absolute;
+      left: -26px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid #0077b5;
+    }
+    .schedule-item.active::before {
+      background: #0077b5;
+    }
+    .schedule-item .month {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0077b5;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .schedule-item h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+    .schedule-item p {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* ====== スライド7：料金・まとめ ====== */
+    .price-box {
+      background: linear-gradient(135deg, #0077b5, #004d80);
+      color: white;
+      border-radius: 12px;
+      padding: 32px 40px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .price-box .price-label {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+    .price-box .price-value {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .price-box .price-value span { font-size: 20px; font-weight: 400; }
+    .price-box .price-note {
+      font-size: 13px;
+      opacity: 0.75;
+      margin-top: 8px;
+    }
+    .deliverable-list {
+      list-style: none;
+      padding: 0;
+    }
+    .deliverable-list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .deliverable-list li::before {
+      content: '✓';
+      color: #0077b5;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* ====== フッター ====== */
+    .slide-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #f7fafc;
+      padding: 12px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #a0aec0;
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== スライド1：表紙 ===== -->
+  <div class="slide">
+    <div class="slide-cover">
+      <div class="logo-area">Proposal Document</div>
+      <h1>LinkedIn × コンテンツマーケティング<br>戦略提案書</h1>
+      <div class="subtitle">
+        BtoB企業のブランディング強化と見込み顧客獲得を目的とした<br>
+        LinkedIn運用 × コンテンツ戦略の一体設計
+      </div>
+      <div class="meta">2026年4月 　宮内大地</div>
+    </div>
+  </div>
+
+  <!-- ===== スライド2：現状と課題 ===== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-num">Slide 01</div>
+      <h2>現状課題の整理</h2>
+    </div>
+    <div class="slide-body">
+      <div class="problem-grid">
+        <div class="problem-card">
+          <h3>課題 1</h3>
+          <p>LinkedInのプロフィール・投稿が散発的で、<strong>一貫したブランドメッセージが伝わっていない</strong></p>
+        </div>
+        <div class="problem-card">
+          <h3>課題 2</h3>
+          <p>投稿内容が「お知らせ」中心で、<strong>フォロワーにとって価値ある情報</strong>が少なく、エンゲージメントが低い</p>
+        </div>
+        <div class="problem-card">
+          <h3>課題 3</h3>
+          <p>コンテンツを作るリソースが不足しており、<strong>更新が止まるサイクル</strong>に陥っている</p>
+        </div>
+        <div class="problem-card">
+          <h3>課題 4</h3>
+          <p>どのコンテンツが商談につながっているか<strong>効果測定の仕組みがなく</strong>、改善できていない</p>
+        </div>
+      </div>
+      <div class="insight-box">
+        <strong>本提案のポイント：</strong>「投稿する」から「戦略的に発信する」への転換。LinkedInを<strong>見込み顧客との接点チャネル</strong>として機能させることが目的です。
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>LinkedIn × コンテンツマーケティング戦略提案書</span>
+      <span>2 / 7</span>
+    </div>
+  </div>
+
+  <!-- ===== スライド3：LinkedIn運用戦略 ===== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-num">Slide 02</div>
+      <h2>LinkedIn運用戦略</h2>
+    </div>
+    <div class="slide-body">
+      <div style="display:flex; flex-direction:column; gap:20px; margin-top:4px;">
+        <div class="strategy-row">
+          <div class="strategy-icon">👤</div>
+          <div class="strategy-text">
+            <h3>プロフィール最適化</h3>
+            <p>ターゲットが検索するキーワードを意識した「見出し」「概要」「実績」を整備。プロフィールを<strong>ランディングページとして機能</strong>させる。</p>
+          </div>
+        </div>
+        <div class="strategy-row">
+          <div class="strategy-icon">📅</div>
+          <div class="strategy-text">
+            <h3>投稿頻度・フォーマット設計</h3>
+            <p>週3〜4回の定期投稿を基本とし、テキスト投稿・画像カルーセル・ドキュメント投稿を組み合わせる。アルゴリズム上<strong>最初の60分のエンゲージメントが重要</strong>なため、投稿時間も最適化。</p>
+            <div style="margin-top:8px">
+              <span class="tag">テキスト投稿（週2）</span>
+              <span class="tag">カルーセル（週1）</span>
+              <span class="tag">ドキュメント（月2）</span>
+            </div>
+          </div>
+        </div>
+        <div class="strategy-row">
+          <div class="strategy-icon">🤝</div>
+          <div class="strategy-text">
+            <h3>エンゲージメント強化</h3>
+            <p>競合・業界インフルエンサーへのコメント戦略で<strong>露出を拡大</strong>。社員のパーソナルブランディングも連携し、企業アカウントのリーチを補完。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>LinkedIn × コンテンツマーケティング戦略提案書</span>
+      <span>3 / 7</span>
+    </div>
+  </div>
+
+  <!-- ===== スライド4：コンテンツ設計 ===== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-num">Slide 03</div>
+      <h2>コンテンツ設計マトリクス</h2>
+    </div>
+    <div class="slide-body">
+      <table class="content-table">
+        <thead>
+          <tr>
+            <th>コンテンツ種別</th>
+            <th>目的</th>
+            <th>頻度</th>
+            <th>フォーマット</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ナレッジ共有</strong><br><span style="font-size:12px;color:#888">業界知識・ノウハウ</span></td>
+            <td>信頼性・専門性の訴求</td>
+            <td><span class="badge badge-blue">週2</span></td>
+            <td>テキスト・カルーセル</td>
+          </tr>
+          <tr>
+            <td><strong>実績・事例紹介</strong><br><span style="font-size:12px;color:#888">導入事例・成果報告</span></td>
+            <td>検討段階の見込み顧客へのアプローチ</td>
+            <td><span class="badge badge-green">月2〜3</span></td>
+            <td>ドキュメント・動画</td>
+          </tr>
+          <tr>
+            <td><strong>トレンドコメント</strong><br><span style="font-size:12px;color:#888">業界ニュースへの見解</span></td>
+            <td>タイムリーな露出・認知拡大</td>
+            <td><span class="badge badge-blue">週1</span></td>
+            <td>テキスト（短文）</td>
+          </tr>
+          <tr>
+            <td><strong>ビハインドザシーン</strong><br><span style="font-size:12px;color:#888">チーム・社内の様子</span></td>
+            <td>親近感・採用ブランディング</td>
+            <td><span class="badge badge-orange">月2</span></td>
+            <td>写真・テキスト</td>
+          </tr>
+          <tr>
+            <td><strong>CTA投稿</strong><br><span style="font-size:12px;color:#888">資料DL・問い合わせ誘導</span></td>
+            <td>直接的なリード獲得</td>
+            <td><span class="badge badge-orange">月1〜2</span></td>
+            <td>テキスト＋画像</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>LinkedIn × コンテンツマーケティング戦略提案書</span>
+      <span>4 / 7</span>
+    </div>
+  </div>
+
+  <!-- ===== スライド5：KPI設定 ===== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-num">Slide 04</div>
+      <h2>KPI設定（3ヶ月目標）</h2>
+    </div>
+    <div class="slide-body">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">フォロワー増加</div>
+          <div class="kpi-value">＋500<span>人</span></div>
+          <div class="kpi-unit">3ヶ月での増加数</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">エンゲージメント率</div>
+          <div class="kpi-value">3<span>%</span></div>
+          <div class="kpi-unit">業界平均の2倍</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">リード獲得</div>
+          <div class="kpi-value">10<span>件</span></div>
+          <div class="kpi-unit">月間（DL・問い合わせ）</div>
+        </div>
+      </div>
+      <div style="margin-top:8px">
+        <table class="content-table">
+          <thead>
+            <tr>
+              <th>指標</th>
+              <th>1ヶ月目</th>
+              <th>2ヶ月目</th>
+              <th>3ヶ月目</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>フォロワー数</td>
+              <td>＋100人</td>
+              <td>＋250人</td>
+              <td>＋500人</td>
+            </tr>
+            <tr>
+              <td>投稿インプレッション</td>
+              <td>1,000/投稿</td>
+              <td>2,500/投稿</td>
+              <td>5,000/投稿</td>
+            </tr>
+            <tr>
+              <td>問い合わせ・DL数</td>
+              <td>3件</td>
+              <td>7件</td>
+              <td>10件</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kpi-note">※初期値・業種により変動あり。月次レポートで振り返りながら調整します。</div>
+    </div>
+    <div class="slide-footer">
+      <span>LinkedIn × コンテンツマーケティング戦略提案書</span>
+      <span>5 / 7</span>
+    </div>
+  </div>
+
+  <!-- ===== スライド6：実施スケジュール ===== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-num">Slide 05</div>
+      <h2>実施スケジュール（3ヶ月ロードマップ）</h2>
+    </div>
+    <div class="slide-body">
+      <div class="schedule-timeline">
+        <div class="schedule-item active">
+          <div class="month">Month 1 ── 基盤構築フェーズ</div>
+          <h3>プロフィール整備 ＋ コンテンツ設計</h3>
+          <p>プロフィール最適化、投稿カレンダー作成、コンテンツテンプレート設計。初期10投稿を用意し、反応を見ながらフォーマットを決定する。</p>
+        </div>
+        <div class="schedule-item">
+          <div class="month">Month 2 ── 発信加速フェーズ</div>
+          <h3>定期投稿の習慣化 ＋ エンゲージメント強化</h3>
+          <p>週3〜4投稿を安定させる。コメント施策を本格運用し、業界内での認知を広げる。初回リード獲得を目指す。</p>
+        </div>
+        <div class="schedule-item">
+          <div class="month">Month 3 ── 最適化フェーズ</div>
+          <h3>データ分析 ＋ コンテンツ改善</h3>
+          <p>エンゲージメントデータをもとに「刺さるコンテンツ」を特定。CTA投稿を強化し、リード獲得数の最大化を図る。月次レポートで成果を可視化。</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>LinkedIn × コンテンツマーケティング戦略提案書</span>
+      <span>6 / 7</span>
+    </div>
+  </div>
+
+  <!-- ===== スライド7：料金・納品物 ===== -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="slide-num">Slide 06</div>
+      <h2>お見積もり・納品物について</h2>
+    </div>
+    <div class="slide-body" style="display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start;">
+      <div>
+        <div class="price-box">
+          <div class="price-label">提案書作成料（税抜）</div>
+          <div class="price-value">¥30,000<span>〜</span></div>
+          <div class="price-note">スライド枚数・修正回数に応じてご相談</div>
+        </div>
+        <div style="font-size:13px; color:#555; line-height:1.8; margin-top:8px;">
+          ・修正対応：1回まで無料<br>
+          ・納期：ご相談から<strong>3〜5日以内</strong><br>
+          ・フォーマット：PowerPoint / Google Slides / PDF
+        </div>
+      </div>
+      <div>
+        <p style="font-size:13px; font-weight:700; color:#0077b5; margin-bottom:12px;">▼ 納品物一覧</p>
+        <ul class="deliverable-list">
+          <li>LinkedIn × コンテンツ戦略提案書（7〜10枚）</li>
+          <li>投稿コンテンツカレンダー（1ヶ月分）</li>
+          <li>コンテンツテンプレート（3種）</li>
+          <li>KPI管理シート（スプレッドシート）</li>
+          <li>修正対応（1回まで）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>LinkedIn × コンテンツマーケティング戦略提案書</span>
+      <span>7 / 7</span>
+    </div>
+  </div>
+
+</body>
+</html>
